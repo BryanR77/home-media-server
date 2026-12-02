@@ -237,7 +237,7 @@ plex:
   
   image:
     repository: ghcr.io/home-operations/plex
-    tag: "1.43.5"
+    tag: "1.43.6"
     pullPolicy: Always
 
   serviceAccount:
