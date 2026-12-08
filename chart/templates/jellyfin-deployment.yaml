@@ -29,18 +29,12 @@ spec:
       runtimeClassName: {{ .Values.jellyfin.hardwareAcceleration.nvidia.runtimeClassName }}
       {{- end }}
       securityContext:
-        {{- if .Values.jellyfin.hardwareAcceleration.intelQuickSync.enabled }}
-        runAsNonRoot: true
-        fsGroup: 1000
-        fsGroupChangePolicy: "OnRootMismatch"
-        seccompProfile:
-          type: RuntimeDefault
-        {{- if .Values.jellyfin.hardwareAcceleration.intelQuickSync.videoGroupId }}
-        supplementalGroups:
-          - {{ .Values.jellyfin.hardwareAcceleration.intelQuickSync.videoGroupId }}
-        {{- end }}
-        {{- else }}
         {{- toYaml .Values.jellyfin.podSecurityContext | nindent 8 }}
+        {{- with .Values.jellyfin.hardwareAcceleration.intelQuickSync }}
+        {{- if and .enabled .videoGroupId }}
+        supplementalGroups:
+          - {{ .videoGroupId }}
+        {{- end }}
         {{- end }}
       dnsConfig:
         options:
@@ -100,6 +94,21 @@ spec:
             requests:
               {{- toYaml . | nindent 14 }}
             {{- end }}
+            {{- else if and .Values.jellyfin.hardwareAcceleration.intelQuickSync.enabled .Values.jellyfin.hardwareAcceleration.intelQuickSync.useDevicePlugin }}
+            limits:
+              {{ .Values.jellyfin.hardwareAcceleration.intelQuickSync.devicePluginResourceName }}: 1
+              {{- with .Values.jellyfin.resources.limits }}
+              {{- if .cpu }}
+              cpu: {{ .cpu }}
+              {{- end }}
+              {{- if .memory }}
+              memory: {{ .memory }}
+              {{- end }}
+              {{- end }}
+            {{- with .Values.jellyfin.resources.requests }}
+            requests:
+              {{- toYaml . | nindent 14 }}
+            {{- end }}
             {{- else }}
             {{- toYaml .Values.jellyfin.resources | nindent 12 }}
             {{- end }}
@@ -114,7 +123,7 @@ spec:
               mountPath: /cache
             - name: tmp
               mountPath: /tmp
-            {{- if .Values.jellyfin.hardwareAcceleration.intelQuickSync.enabled }}
+            {{- if and .Values.jellyfin.hardwareAcceleration.intelQuickSync.enabled (not .Values.jellyfin.hardwareAcceleration.intelQuickSync.useDevicePlugin) }}
             - name: dri
               mountPath: {{ .Values.jellyfin.hardwareAcceleration.intelQuickSync.devicePath }}
             {{- end }}
@@ -133,7 +142,7 @@ spec:
           emptyDir: {}
         - name: tmp
           emptyDir: {}
-        {{- if .Values.jellyfin.hardwareAcceleration.intelQuickSync.enabled }}
+        {{- if and .Values.jellyfin.hardwareAcceleration.intelQuickSync.enabled (not .Values.jellyfin.hardwareAcceleration.intelQuickSync.useDevicePlugin) }}
         - name: dri
           hostPath:
             path: {{ .Values.jellyfin.hardwareAcceleration.intelQuickSync.devicePath }}
