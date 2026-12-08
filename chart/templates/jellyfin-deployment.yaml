@@ -14,10 +14,10 @@ spec:
       {{- include "media-stack.appSelectorLabels" (dict "root" . "app" "jellyfin") | nindent 6 }}
   template:
     metadata:
+      {{- with .Values.jellyfin.podAnnotations }}
       annotations:
-        {{- with .Values.jellyfin.podAnnotations }}
         {{- toYaml . | nindent 8 }}
-        {{- end }}
+      {{- end }}
       labels:
         {{- include "media-stack.appSelectorLabels" (dict "root" . "app" "jellyfin") | nindent 8 }}
         {{- with .Values.jellyfin.podLabels }}
