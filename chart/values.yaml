@@ -731,7 +731,7 @@ bazarr:
 
   image:
     repository: ghcr.io/home-operations/bazarr
-    tag: "1.6.2"
+    tag: "1.6.3"
     pullPolicy: Always
 
   serviceAccount:
