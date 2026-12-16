@@ -1058,6 +1058,9 @@ seerr:
     enabled: true
     subdomain: "seerr"
     basePath: ""
+    # Additional fully-qualified hostnames to route to Seerr alongside
+    # "<subdomain>.<global.baseDomain>" (e.g. a second public domain).
+    extraHostnames: []
 
   image:
     repository: ghcr.io/seerr-team/seerr

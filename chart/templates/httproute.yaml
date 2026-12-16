@@ -209,6 +209,9 @@ spec:
       namespace: {{ .Values.global.httpRoute.parentRef.namespace }}
   hostnames:
     - "{{ .Values.seerr.ingress.subdomain }}.{{ .Values.global.baseDomain }}"
+    {{- range .Values.seerr.ingress.extraHostnames }}
+    - "{{ . }}"
+    {{- end }}
   rules:
     - matches:
         - path:
