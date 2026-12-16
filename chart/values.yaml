@@ -842,7 +842,7 @@ sabnzbd:
   
   image:
     repository: ghcr.io/home-operations/sabnzbd
-    tag: "5.1.3"
+    tag: "5.2.0"
     pullPolicy: Always
 
   serviceAccount:
