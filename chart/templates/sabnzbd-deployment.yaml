@@ -48,6 +48,10 @@ spec:
             - name: SABNZBD__HOST_WHITELIST_ENTRIES
               value: "{{ include "media-stack.appFullname" (dict "root" . "app" "sabnzbd") }},{{ include "media-stack.appFullname" (dict "root" . "app" "sabnzbd") }}.{{ .Release.Namespace }}.svc,{{ include "media-stack.appFullname" (dict "root" . "app" "sabnzbd") }}.{{ .Release.Namespace }}.svc.cluster.local,localhost,127.0.0.1{{- if .Values.global.httpRoute.enabled }},{{ .Values.sabnzbd.ingress.subdomain }}.{{ .Values.global.baseDomain }}{{- end }}{{- if .Values.sabnzbd.hostnameWhitelist }},{{ .Values.sabnzbd.hostnameWhitelist }}{{- end }}"
             {{- end }}
+            {{- if or .Values.global.httpRoute.enabled .Values.sabnzbd.ingress.enabled }}
+            - name: SABNZBD__VERIFY_XFF_HEADER
+              value: "1"
+            {{- end }}
           ports:
             - name: http
               containerPort: {{ .Values.sabnzbd.service.targetPort }}
