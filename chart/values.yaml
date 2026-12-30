@@ -511,7 +511,9 @@ sonarr:
   
   image:
     repository: ghcr.io/home-operations/sonarr
-    tag: "5.0.0"
+    # Full build tag: Sonarr v5 publishes 5.0.0.<build> tags, and Renovate only
+    # compares tags of the same precision, so a bare "5.0.0" never gets PRs.
+    tag: "5.0.0.3250"
     pullPolicy: Always
 
   serviceAccount:
